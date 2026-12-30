@@ -5,10 +5,10 @@ input.title:not([type=checkbox]) { font-size: 1.625rem; font-weight: 720; letter
 /* ---------- toolbar ---------- */
 .docbar { position: sticky; top: 0; z-index: 10; margin: 14px 0 0; padding: 5px; border-radius: min(var(--round), 16px); background: var(--sheet); box-shadow: 0 0 0 1px var(--line) }
 .note-page { padding: 0 26px } .note-page > header { padding-top: max(22px, env(safe-area-inset-top)) }
-.docrow { display: flex; flex-wrap: wrap; align-items: center; gap: 1px } .docrow .ic { margin-inline: 1px }
+.docrow { display: flex; flex-wrap: wrap; align-items: center; gap: 0 } .docrow .ic { margin-inline: 0 }
 .second { position: absolute; top: calc(100% + 6px); left: 0; padding: 4px; border-radius: min(var(--round), 14px); max-width: 100% }
-.docbar hr { width: 1px; height: 22px; border: 0; background: var(--line); margin: 0 3px }
-.t { min-width: 35px; height: 38px; min-height: 38px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 9px; box-shadow: none; background: none; font-size: 1rem; font-weight: 500; text-decoration: none; white-space: nowrap }
+.docbar hr { width: 1px; height: 22px; border: 0; background: var(--line); margin: 0 2px }
+.t { min-width: 34px; height: 38px; min-height: 38px; padding: 0 7px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 9px; box-shadow: none; background: none; font-size: 1rem; font-weight: 500; text-decoration: none; white-space: nowrap }
 .second .t { font-size: .9375rem; font-weight: 600; padding: 0 10px }
 .t:hover { background: var(--fill) } .t.on { background: var(--ink); color: var(--sheet) } .t:disabled { opacity: .3 }
 .docbar .btn.sel { box-shadow: none; background: none; min-height: 38px; gap: 3px; padding: 0 7px; font-weight: 600 } .docbar .btn.sel:hover { background: var(--fill) } .docbar .btn.sel .ic { width: 15px; height: 15px }

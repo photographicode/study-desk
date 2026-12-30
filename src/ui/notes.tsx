@@ -32,7 +32,7 @@ export default function NotesPage() {
       <div class="notebar"><input type="search" aria-label="Search titles and first lines" placeholder="Search titles and first lines" value={find} onInput={(e) => setFind(e.currentTarget.value)} /><Pick name="Which notes" value={kind} of={[['all', 'All'], ['l', 'Classes'], ['s', 'Sessions'], ['f', 'My own']]} set={setKind} /></div>
       {list.length > 0 && <div class="tiles">
         {list.map(({ id, n, title, to }) => (
-          <article class="tile" key={id}>
+          <article class="notecard" key={id}>
             <a href={`#/note/${id}`}><h3>{title}</h3><p>{n.p || 'Empty'}</p><small>{to.lesson ? `Week ${to.lesson.w}. ` : ''}{shortDay(n.u)}</small></a>
             {(id.startsWith('f-') || !to.lesson) && <Button i="trash" label={`Remove ${title}`} onClick={() => remove(id, n)} />}
           </article>

@@ -123,7 +123,7 @@ const tests = {
     await add('Webhooks are requests'); await add('A webhook needs a signature'); await add('Rows have keys')
     await page.getByRole('button', { name: 'Show the whole map' }).click()
     const mid = async (t) => { const b = await page.locator('.thing', { hasText: t }).boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2] }
-    await page.mouse.click(...await mid('Webhooks are')); const g = await page.locator('.grip').boundingBox()
+    await page.mouse.click(...await mid('Webhooks are')); const g = await page.locator('.ropeend').boundingBox()
     await pen([[g.x + 10, g.y + 10], [g.x + 40, g.y + 30], await mid('Rows have')]); await page.waitForTimeout(80)
     let b = await doc('brain'); assert.equal(Object.keys(b.ties).length, 1)
     await page.getByLabel('How are they connected?').fill('both carry data'); await page.keyboard.press('Tab'); assert.equal(Object.values((await doc('brain')).ties)[0].w, 'both carry data')
@@ -148,7 +148,7 @@ const tests = {
     await page.goto(`${URL}#/notes`); await page.getByRole('button', { name: 'New note' }).click(); await page.waitForSelector('.prose')
     await page.getByLabel('Note title').fill('Shopping'); await page.keyboard.press('Tab'); await page.click('.prose'); await page.keyboard.type('Milk and labels')
     await page.locator('input[type=file]').setInputFiles('public/icon-180.png'); await page.waitForSelector('.prose img'); await page.waitForTimeout(1500)
-    await page.goto(`${URL}#/notes`); await page.getByLabel('Search titles and first lines').fill('milk'); assert.equal(await page.locator('.tile').count(), 1); assert.ok(await page.getByRole('heading', { name: 'Shopping' }).isVisible())
+    await page.goto(`${URL}#/notes`); await page.getByLabel('Search titles and first lines').fill('milk'); assert.equal(await page.locator('.notecard').count(), 1); assert.ok(await page.getByRole('heading', { name: 'Shopping' }).isVisible())
     const keys = () => page.evaluate(() => Object.keys(localStorage).filter((k) => /(note|img)-/.test(k)).length)
     assert.equal(await keys(), 2); await page.getByRole('button', { name: 'Remove Shopping' }).click(); await page.waitForTimeout(100); assert.equal(await keys(), 0, 'picture goes too')
     await page.getByRole('button', { name: 'Undo' }).click(); await page.waitForTimeout(100); assert.equal(await keys(), 2)

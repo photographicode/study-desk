@@ -37,7 +37,7 @@ export default function PlanPage() {
           {p.weeks[w]?.d && <p class="soft">{p.weeks[w].d}</p>}
           <ul class="rows plainrows">
             {mine.map(([id, l], i) => { const got = onLesson(worked.value, id); return (
-              <li class={`work slim${l.done ? ' done' : ''}`} key={id}>
+              <li class={`work planrow${l.done ? ' done' : ''}`} key={id}>
                 <LessonTick lid={id} />
                 <p><b>{l.t}</b><small><Source l={l} />{got >= 1 ? `${span(got)} of ${span(l.m)}.` : `${span(l.m)}.`}{safeUrl(l.ev) && <> <Out url={l.ev}>Proof</Out></>}</small></p>
                 <div class="row-btns"><NoteLink lid={id} />

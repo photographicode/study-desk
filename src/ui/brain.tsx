@@ -57,7 +57,7 @@ export default function BrainPage() {
     hand.at.set(e.pointerId, p)
     if (hand.at.size > 1) { hand.mode = 'map'; hand.moved = true; setMove(null); setRope(null); return }
     hand.sx = p.x; hand.sy = p.y; hand.moved = false
-    const grip = target.closest('.grip'), t = target.closest<HTMLElement>('.thing')
+    const grip = target.closest('.ropeend'), t = target.closest<HTMLElement>('.thing')
     hand.id = t?.dataset.id ?? ''
     hand.mode = grip ? 'rope' : t ? 'thing' : 'map'
   }
@@ -163,8 +163,8 @@ export default function BrainPage() {
             </svg>
             {Object.entries(ties).map(([id, t]) => { if (!t.w || !things[t.a] || !things[t.b] || !(sel && (t.a === sel || t.b === sel))) return null; const a = at(t.a), b = at(t.b); return <span class="why" key={id} style={{ transform: `translate(${(a.x + b.x) / 2}px, ${(a.y + b.y) / 2}px) translate(-50%, -50%)` }}>{t.w}</span> })}
             {ids.map((id) => { const t = at(id); return (
-              <button type="button" key={id} data-id={id} data-tone={t.c} aria-pressed={id === sel} class={`thing${id === sel ? ' on' : ''}${near.has(id) ? ' near' : ''}${seek && !hits.includes(id) ? ' dim' : ''}`} style={{ transform: `translate(${t.x - W / 2}px, ${t.y - H / 2}px)` }} onClick={(e) => e.detail === 0 && touch(id)}>
-                <span>{t.t}</span>{id === sel && <i class="grip"><Icon n="plus" s={18} /></i>}
+              <button type="button" key={id} data-id={id} data-tone={t.c} aria-pressed={id === sel} class={`thing${id === sel ? ' on' : ''}${near.has(id) ? ' near' : ''}${seek && !hits.includes(id) ? ' faded' : ''}`} style={{ transform: `translate(${t.x - W / 2}px, ${t.y - H / 2}px)` }} onClick={(e) => e.detail === 0 && touch(id)}>
+                <span>{t.t}</span>{id === sel && <i class="ropeend"><Icon n="plus" s={18} /></i>}
               </button>) })}
           </div>
           {!ids.length && <p class="empty">Every new thing you learn goes here. Add one above, or answer "One new thing you learned" when you finish a lesson.</p>}
@@ -199,7 +199,7 @@ function Detail({ id, joining, setJoining, show, close }: { id: string; joining:
       <div class="head"><h2>{joining ? 'Connecting' : 'Learned'}</h2><Button i="close" label="Close" onClick={close} /></div>
       <Field name="What"><textarea rows={2} value={t.t} onChange={(e) => e.currentTarget.value.trim() && saveThing(id, { t: e.currentTarget.value.trim() })} /></Field>
       <Field name="In your own words"><textarea rows={4} value={t.d ?? ''} onChange={(e) => saveThing(id, { d: e.currentTarget.value.trim() || DEL })} /></Field>
-      <div class="tones" role="radiogroup" aria-label="Colour">{['', ...Object.keys(TONES)].map((c) => <button type="button" role="radio" aria-checked={(t.c ?? '') === c} aria-label={c || 'No colour'} data-tone={c || undefined} class={(t.c ?? '') === c ? 'on' : ''} onClick={() => saveThing(id, { c: c || DEL })} />)}</div>
+      <div class="hues" role="radiogroup" aria-label="Colour">{['', ...Object.keys(TONES)].map((c) => <button type="button" role="radio" aria-checked={(t.c ?? '') === c} aria-label={c || 'No colour'} data-tone={c || undefined} class={(t.c ?? '') === c ? 'on' : ''} onClick={() => saveThing(id, { c: c || DEL })} />)}</div>
       <Menu cls="line" label="Linked note" face={<><Icon n="link" />{t.n ? noteTarget(t.n).title : 'Link a note'}</>}>
         {(shut) => <div class="notepick"><button type="button" class="item" onClick={() => { void saveThing(id, { n: DEL }); shut() }}>No note</button>{Object.entries(notes.value).sort((a, b) => b[1].u - a[1].u).slice(0, 40).map(([nid]) => <button type="button" class={`item${nid === t.n ? ' on' : ''}`} onClick={() => { void saveThing(id, { n: nid }); shut() }}>{noteTarget(nid).title}</button>)}</div>}
       </Menu>
