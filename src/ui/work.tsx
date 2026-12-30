@@ -3,16 +3,17 @@ import { addThing, dropLesson, finish, log, noteOfLesson, now, plan, saveLesson,
 import { lane, onLesson, span } from '../schedule'
 import { DEL } from '../store'
 import type { Kind, Lesson } from '../types'
-import { Button, Field, Icon, Out, Pick, safeUrl, Sheet, Tick } from './bits'
+import { Button, Field, Group, Icon, Out, Pick, safeUrl, Sheet, Tick } from './bits'
 
 export const KINDS: [Kind, string][] = [['course', 'Class'], ['exercise', 'Exercise'], ['build', 'Build'], ['review', 'Review'], ['business', 'Business']]
 export const site = (url?: string) => {
   if (!safeUrl(url)) return ''
   const h = new URL(url!).hostname.replace(/^www\.|^learn\.|^docs\./, '')
-  return h.split('.').slice(-2)[0].replace(/^./, (c) => c.toUpperCase())
+  const name = h.split('.').slice(-2)[0]
+  return name === 'n8n' ? name : name.replace(/^./, (c) => c.toUpperCase())
 }
 export const Source = ({ l }: { l: Lesson }) => (
-  <>{l.by}{l.by && l.url ? '. ' : ''}<Out url={l.url}>Open {site(l.url)}</Out></>
+  <>{l.by}{l.by && '. '}{safeUrl(l.url) && <><Out url={l.url}>Open {site(l.url)}</Out>. </>}</>
 )
 
 export function Focus({ lid }: { lid: string }) {
@@ -37,9 +38,9 @@ export function Finish({ lid, close }: { lid: string; close: () => void }) {
   return (
     <Sheet title="Finish this one" close={close}>
       <p>{l.t}</p>
-      <Field name="How sure are you?" hint={conf === 1 ? 'It will show up again under Look again on the Plan page.' : undefined}>
+      <Group name="How sure are you?" hint={conf === 1 ? 'It will show up again under Look again on the Plan page.' : undefined}>
         <Pick name="How sure are you?" value={conf} of={[[1, 'Shaky'], [2, 'Fine'], [3, 'Could teach it']]} set={setConf} />
-      </Field>
+      </Group>
       {build && <Field name="Proof link" hint="A repository, screenshot or demo. Your plan counts a build as done when there is something to show."><input type="url" inputMode="url" placeholder="https://" value={ev} onInput={(e) => setEv(e.currentTarget.value)} /></Field>}
       <Field name="One new thing you learned" hint="Goes on your Brain map, linked to this note."><input value={learned} onInput={(e) => setLearned(e.currentTarget.value)} /></Field>
       <div class="row-btns"><Button strong onClick={go}>Mark done</Button><Button onClick={close}>Not yet</Button></div>

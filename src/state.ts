@@ -1,3 +1,4 @@
+import type { Own } from './cal'
 import { computed, effect, signal } from '@preact/signals'
 import { addDays, at, type Card, dayKey, inWeek, lastWeek, layWeek, planShare, plannedIn, ranges, type Slot, studied, weekOf } from './schedule'
 import { DEL, type Doc, store } from './store'
@@ -6,7 +7,7 @@ import { type Block, defaults, emptyPlan, type Lesson, type Log, type Plan, type
 export type NoteInfo = { t: string; p?: string; u: number; f?: number }
 export type Thing = { t: string; d?: string; c?: string; x: number; y: number; n?: string; at: number }
 export type Tie = { a: string; b: string; w?: string }
-export type Brain = { things: Record<string, Thing>; ties: Record<string, Tie> }
+export type Brain = { things: Record<string, Thing>; ties: Record<string, Tie>; skip?: Record<string, 1> }
 
 export const settings = signal<Settings>(defaults)
 export const plan = signal<Plan>(emptyPlan)
@@ -14,6 +15,7 @@ export const log = signal<Log>({ sessions: {} })
 export const notes = signal<Record<string, NoteInfo>>({})
 export const brain = signal<Brain>({ things: {}, ties: {} })
 export const cards = signal<Record<string, Card>>({})
+export const cal = signal<{ id?: string; own: Record<string, Own>; sent?: Record<string, number> }>({ own: {} })
 export const ready = signal(false)
 
 /** The clock the bars read. It moves once a minute, and only while the page is visible. */
@@ -28,7 +30,7 @@ function tick() {
 export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-3)
 
 export function connect() {
-  const need = new Set(['settings', 'plan', 'log', 'notes', 'brain', 'cards'])
+  const need = new Set(['settings', 'plan', 'log', 'notes', 'brain', 'cards', 'cal'])
   const on = (id: string, set: (d: Doc) => void) =>
     store().watch(id, (d) => {
       set(d ?? {})
@@ -41,6 +43,7 @@ export function connect() {
   on('notes', (d) => (notes.value = d))
   on('brain', (d) => (brain.value = { things: {}, ties: {}, ...d } as Brain))
   on('cards', (d) => (cards.value = d))
+  on('cal', (d) => (cal.value = { own: {}, ...d } as typeof cal.value))
   document.addEventListener('visibilitychange', tick)
   tick()
   let first = true
@@ -192,3 +195,4 @@ export const untie = (id: string) => store().patch('brain', { ties: { [id]: DEL 
 // ---------- recall cards ----------
 export const saveCard = (id: string, c: Card | Doc) => store().patch('cards', { [id]: c })
 export const dropCard = (id: string) => store().patch('cards', { [id]: DEL })
+export const saveOwn = (id: string, o: Own | null) => store().patch('cal', { own: { [id]: o ?? DEL } })

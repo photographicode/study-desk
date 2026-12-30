@@ -1,5 +1,6 @@
 import type { ComponentChildren, JSX } from 'preact'
 import { useEffect, useRef } from 'preact/hooks'
+import { fromKey } from '../schedule'
 
 const P: Record<string, string> = {
   today: 'M5 4h14v16H5zM5 9h14M9 2v4M15 2v4M9 14l2 2 4-4',
@@ -128,6 +129,10 @@ export function Menu({ face, label, children, cls }: { face: ComponentChildren; 
 export const Field = ({ name, hint, children }: { name: string; hint?: string; children: ComponentChildren }) => (
   <label class="field"><span>{name}</span>{children}{hint && <small>{hint}</small>}</label>
 )
+/** Like Field, for a group of buttons. A label around buttons would press the first one. */
+export const Group = ({ name, hint, children }: { name: string; hint?: string; children: ComponentChildren }) => (
+  <div class="field"><span>{name}</span>{children}{hint && <small>{hint}</small>}</div>
+)
 /** A choice among a few, shown as one row of buttons. */
 export function Pick<T extends string | number>({ name, value, of, set }: { name: string; value: T; of: [T, ComponentChildren][]; set: (v: T) => void }) {
   return (
@@ -152,3 +157,4 @@ const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digi
 export const longDay = (d: Date | number) => day.format(d)
 export const shortDay = (d: Date | number) => short.format(d)
 export const hm = (d: Date | number) => time.format(d)
+export const fromDay = (key: string) => short.format(fromKey(key))

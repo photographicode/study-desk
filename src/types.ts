@@ -47,7 +47,8 @@ export type Settings = {
   scribble: boolean
   holdTools: boolean
   goal: string
-  mail: string
+  /** Time of the morning message. */ mail: string
+  /** Also send an email 10 minutes before every block. */ mailBlocks: boolean
   won: Record<string, number>
 }
 
@@ -78,6 +79,7 @@ export const defaults: Settings = {
   holdTools: true,
   goal: '',
   mail: '06:30',
+  mailBlocks: true,
   won: {},
 }
 export const emptyPlan: Plan = { title: 'My plan', months: [], weeks: {}, lessons: {}, gates: {}, checks: {} }

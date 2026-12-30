@@ -2,9 +2,10 @@ import './note.css'
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { Picked, RulerView, TipSet, Tray } from '../ink/palette'
 import { inkOn, tip } from '../ink/tools'
-import { go, log, noteOfLesson, notes, noteTarget, route, settings } from '../state'
+import { addThing, go, log, noteOfLesson, notes, noteTarget, route, say, settings } from '../state'
 import { store } from '../store'
 import { Button, hm, Icon, shortDay } from '../ui/bits'
+import { CardForm } from '../ui/cards'
 import { Focus, LessonTick, Source } from '../ui/work'
 import { Bar } from './bar'
 import { type Open, openNote } from './open'
@@ -35,6 +36,7 @@ function Note({ id }: { id: string }) {
   const [turn, setTurn] = useState(0)
   const [clash, setClash] = useState(false)
   const [bad, setBad] = useState('')
+  const [card, setCard] = useState<string | null>(null)
   const [, redraw] = useState(0)
   const to = noteTarget(id)
   useEffect(() => {
@@ -81,7 +83,15 @@ function Note({ id }: { id: string }) {
       {to.lesson?.about && <p class="about"><Icon n="plan" s={18} />{to.lesson.about}</p>}
       {bad && <p class="warn" role="alert">{bad}</p>}
       {clash && <div class="warn" role="alert"><span>This note was changed on another device while you were writing here.</span><div class="row-btns"><Button onClick={theirs}>Load the other version</Button><Button strong onClick={() => { note!.flush(); setClash(false) }}>Keep mine</Button></div></div>}
-      {note && <Bar note={note} extra={() => null} />}
+      {note && <Bar note={note} extra={(ed, shut) => {
+        const { from, to: end, empty } = ed.state.selection
+        const text = ed.state.doc.textBetween(from, end, ' ').trim()
+        return <>
+          <button type="button" class="item" disabled={empty} onClick={() => { shut(); addThing(text.slice(0, 120), { n: id, ...(text.length > 120 ? { d: text } : {}) }); say('Added to your Brain map') }}><Icon n="brain" />Add to Brain</button>
+          <button type="button" class="item" disabled={empty} onClick={() => { shut(); setCard(text) }}><Icon n="cards" />Make recall card</button>
+        </>
+      }} />}
+      {card !== null && <CardForm a={card} l={to.lid} close={() => setCard(null)} />}
       <div class="stage" ref={stage}>
         <div class="paper" ref={host} data-bg={note?.look.bg ?? 'plain'} data-tone={note?.look.tint || undefined}>
           <div class="doc" ref={doc} />
