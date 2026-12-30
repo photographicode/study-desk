@@ -166,7 +166,7 @@ let hush = 0
 export function say(t: string, undo?: () => void) {
   clearTimeout(hush)
   toast.value = { t, undo }
-  hush = window.setTimeout(() => (toast.value = null), undo ? 7000 : 3500)
+  hush = window.setTimeout(() => (toast.value = null), undo ? 8000 : 6000)
 }
 
 // ---------- brain ----------
