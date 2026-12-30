@@ -1,0 +1,7 @@
+node_modules
+dist
+private
+design
+test-results
+*.log
+.claude

@@ -1,0 +1,88 @@
+.note-page > header h1, .title { font-size: 1.625rem }
+input.title:not([type=checkbox]) { font-size: 1.625rem; font-weight: 720; letter-spacing: -.022em; border: 0; padding: 0; background: none; min-height: 40px }
+.about { display: flex; gap: 8px; color: var(--soft); margin-top: 12px; max-width: 75ch }
+
+/* ---------- toolbar ---------- */
+.docbar { position: sticky; top: 0; z-index: 10; margin: 14px 0 0; padding: 5px; border-radius: min(var(--round), 16px); background: var(--sheet); box-shadow: 0 0 0 1px var(--line) }
+.note-page { padding: 0 26px } .note-page > header { padding-top: max(22px, env(safe-area-inset-top)) }
+.docrow { display: flex; flex-wrap: wrap; align-items: center; gap: 1px } .docrow .ic { margin-inline: 1px }
+.second { position: absolute; top: calc(100% + 6px); left: 0; padding: 4px; border-radius: min(var(--round), 14px); max-width: 100% }
+.docbar hr { width: 1px; height: 22px; border: 0; background: var(--line); margin: 0 3px }
+.t { min-width: 35px; height: 38px; min-height: 38px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 9px; box-shadow: none; background: none; font-size: 1rem; font-weight: 500; text-decoration: none; white-space: nowrap }
+.second .t { font-size: .9375rem; font-weight: 600; padding: 0 10px }
+.t:hover { background: var(--fill) } .t.on { background: var(--ink); color: var(--sheet) } .t:disabled { opacity: .3 }
+.docbar .btn.sel { box-shadow: none; background: none; min-height: 38px; gap: 3px; padding: 0 7px; font-weight: 600 } .docbar .btn.sel:hover { background: var(--fill) } .docbar .btn.sel .ic { width: 15px; height: 15px }
+.stepper { display: inline-flex; align-items: center } .stepper b { min-width: 24px; text-align: center; font-weight: 600; font-size: .9375rem; font-variant-numeric: tabular-nums } .stepper .t { min-width: 27px; padding: 0 } .stepper .ic { width: 15px; height: 15px }
+.t .a { font-weight: 700; line-height: 1; border-bottom: 4px solid var(--c); padding: 1px 3px } .t .a.h { background: var(--c); border: 0; padding: 4px 6px; border-radius: 4px; color: var(--ink) }
+.docbar .draw { margin-left: auto; min-height: 38px; padding: 0 13px }
+.tones { display: flex; flex-wrap: wrap; align-items: center; gap: 5px } .tones button { width: 32px; height: 32px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px #0000002e } .tones button.on { outline: 2.5px solid var(--ink); outline-offset: 2px } .tones .none { width: auto; padding: 0 12px; border-radius: 16px; background: none; font-weight: 600; font-size: .9375rem }
+.pop .tones { max-width: 320px; padding: 4px } .pop .sub { display: grid; gap: 9px; padding: 12px; border-top: 1px solid color-mix(in srgb, var(--ink) 15%, transparent); margin-top: 6px } .pop .docrow { flex-wrap: nowrap } .pop .docrow .item { width: auto }
+.item.prose-h1 { font-size: 1.5rem; font-weight: 720 } .item.prose-h2 { font-size: 1.3rem; font-weight: 700 } .item.prose-h3 { font-size: 1.125rem; font-weight: 700 }
+
+/* ---------- paper ---------- */
+.stage { margin: 18px auto 0; max-width: 820px; position: relative }
+.paper { width: 820px; transform-origin: 0 0; position: relative; background-color: var(--sheet); color: var(--ink); box-shadow: 0 0 0 1px var(--line), var(--shade); --rule: color-mix(in oklab, var(--ink) 11%, transparent); -webkit-touch-callout: none }
+.paper[data-tone] { background-color: color-mix(in oklab, var(--tone) 13%, var(--sheet)) }
+.paper[data-bg=lined] { background-image: repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px); background-position: 0 24px }
+.paper[data-bg=grid] { background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px); background-size: 24px 24px }
+.paper[data-bg=dots] { background-image: radial-gradient(circle, color-mix(in oklab, var(--ink) 26%, transparent) 1.2px, transparent 1.6px); background-size: 24px 24px }
+.doc { position: relative; z-index: 1; padding: 52px 64px 120px }
+.cover { position: absolute; inset: 0; z-index: 2 }
+.ink-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none }
+.tile { position: absolute; left: 0; width: 820px; height: 512px } .tile canvas { width: 100%; height: 100%; display: block }
+.wet { position: absolute; left: 0; width: 820px; z-index: 4; pointer-events: none }
+.ring { position: absolute; left: 0; top: 0; z-index: 5; display: none; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 1px #fff, 0 0 0 2px #0009; opacity: .55 }
+.over { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: clip } .over > * { pointer-events: auto; touch-action: none }
+
+/* ---------- text ---------- */
+.prose { outline: 0; font: 450 17px/1.62 var(--sans); min-height: 460px; overflow-wrap: break-word }
+[data-font=serif] .prose { font-family: var(--serif) } [data-font=mono] .prose { font-family: var(--mono); font-size: 16px }
+.prose > * + * { margin-top: .62em }
+.prose h1 { font-size: 30px; line-height: 1.22 } .prose h2 { font-size: 24px; line-height: 1.28; font-weight: 700; letter-spacing: -.012em } .prose h3 { font-size: 20px; line-height: 1.35; font-weight: 700 } .prose h4 { font-size: 17px; font-weight: 720 }
+.prose > * + :is(h1, h2, h3, h4) { margin-top: 1.1em }
+.prose :is(ul, ol) { padding-left: 1.7em } .prose li > * + * { margin-top: .25em } .prose li + li { margin-top: .22em } .prose li::marker { font-weight: 600; font-variant-numeric: tabular-nums }
+@counter-style paren { system: extends decimal; suffix: ") " }
+@counter-style paren-a { system: extends lower-alpha; suffix: ") " } @counter-style paren-A { system: extends upper-alpha; suffix: ") " } @counter-style paren-i { system: extends lower-roman; suffix: ") " } @counter-style paren-I { system: extends upper-roman; suffix: ") " }
+.prose ol[type=a s] { list-style-type: lower-alpha } .prose ol[type=A s] { list-style-type: upper-alpha } .prose ol[type=i s] { list-style-type: lower-roman } .prose ol[type=I s] { list-style-type: upper-roman }
+.prose ol[data-mark] { list-style-type: paren } .prose ol[type=a s][data-mark] { list-style-type: paren-a } .prose ol[type=A s][data-mark] { list-style-type: paren-A } .prose ol[type=i s][data-mark] { list-style-type: paren-i } .prose ol[type=I s][data-mark] { list-style-type: paren-I }
+.prose ol:not([type], [data-mark]) ol:not([type], [data-mark]) { list-style-type: lower-alpha } .prose ol:not([type], [data-mark]) ol:not([type], [data-mark]) ol:not([type], [data-mark]) { list-style-type: lower-roman }
+.prose ul { list-style-type: disc } .prose ul ul { list-style-type: circle } .prose ul ul ul { list-style-type: square }
+.prose ul[data-type=taskList] { list-style: none; padding-left: 2px } .prose ul[data-type=taskList] li { display: flex; gap: 11px } .prose ul[data-type=taskList] li > div { flex: 1; min-width: 0; margin: 0 }
+.prose input[type=checkbox] { appearance: none; width: 21px; height: 21px; border-radius: 6px; box-shadow: inset 0 0 0 2px var(--ink); margin: 3px 0 0; cursor: pointer; display: block } .prose input:checked { background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.500l4 4L18 8'/%3E%3C/svg%3E") center/contain } [data-theme=dark] .prose input:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.500l4 4L18 8'/%3E%3C/svg%3E") }
+.prose li[data-checked=true] > div { color: var(--soft); text-decoration: line-through; text-decoration-thickness: 1px }
+.prose blockquote { border-left: 4px solid var(--ink); padding: 2px 0 2px 18px; font-style: italic }
+.prose mark { border-radius: 3px; padding: .06em .12em; color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone }
+.prose code { font: 500 .9em var(--mono); background: var(--fill); border-radius: 5px; padding: .12em .34em } .prose pre { background: var(--ink); color: var(--sheet); border-radius: 12px; padding: 16px 18px; overflow-x: auto; font: 450 15px/1.55 var(--mono); tab-size: 2 } .prose pre code { background: none; padding: 0; font: inherit }
+.prose hr { border: 0; border-top: 1.5px solid var(--ink); margin: 1.6em 0 }
+.prose a { color: var(--t-blue); text-decoration: underline }
+.prose .tableWrapper { overflow-x: auto; padding: 1px } .prose table { border-collapse: collapse; table-layout: fixed; width: 100% } .prose :is(td, th) { border: 1px solid color-mix(in oklab, var(--ink) 34%, var(--sheet)); padding: 7px 11px; vertical-align: top; text-align: left; position: relative; min-width: 60px } .prose th { background: var(--fill); font-weight: 700 } .prose :is(td, th)[data-tone] { background: color-mix(in oklab, var(--tone) 22%, var(--sheet)) } .prose .selectedCell::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--blue) 26%, transparent); pointer-events: none } .column-resize-handle { position: absolute; right: -2px; top: 0; bottom: 0; width: 4px; background: var(--ink); pointer-events: none } .resize-cursor { cursor: col-resize }
+.box { padding: 15px 19px; border-radius: 14px; background: color-mix(in oklab, var(--tone) 18%, var(--sheet)) } .box > * + * { margin-top: .5em }
+.box[data-look=line] { background: none; box-shadow: inset 0 0 0 2px var(--tone) }
+.box[data-look=shadow] { background: var(--sheet); box-shadow: 0 0 0 1px color-mix(in oklab, var(--tone) 40%, transparent), 0 14px 30px -14px color-mix(in oklab, var(--tone) 80%, #000) }
+.box[data-look=fade] { background: linear-gradient(135deg, color-mix(in oklab, var(--tone) 48%, var(--sheet)), color-mix(in oklab, var(--tone) 8%, var(--sheet))) }
+.box[data-look=glass] { background: linear-gradient(150deg, color-mix(in oklab, var(--tone) 12%, #ffffffb0), color-mix(in oklab, var(--tone) 34%, transparent) 55%, color-mix(in oklab, var(--tone) 16%, #ffffff80)); box-shadow: inset 0 1.5px 0 #ffffffe0, inset 0 0 0 1px #ffffff8c, inset 0 -12px 20px -14px color-mix(in oklab, var(--tone) 80%, #000), 0 12px 26px -14px color-mix(in oklab, var(--tone) 60%, #000) }
+[data-theme=dark] .box[data-look=glass] { background: linear-gradient(150deg, #ffffff2e, color-mix(in oklab, var(--tone) 30%, transparent) 55%, #ffffff14); box-shadow: inset 0 1.5px 0 #ffffff59, inset 0 0 0 1px #ffffff1f, 0 12px 26px -14px #000 }
+.sketch { position: relative; border-radius: 12px; box-shadow: inset 0 0 0 1.5px var(--line); user-select: none; -webkit-user-select: none } .sketch.ProseMirror-selectednode, .picture.ProseMirror-selectednode { outline: 2.5px solid var(--ink); outline-offset: 2px }
+.picture { position: relative; border-radius: 10px } .picture img { display: block; width: 100%; border-radius: inherit } .picture.gone::before { content: "This picture is not on this device yet"; display: block; padding: 24px; background: var(--fill); border-radius: inherit; color: var(--soft) }
+.grip { position: absolute; touch-action: none } .grip::after { content: ""; position: absolute; background: var(--ink); border-radius: 3px; opacity: .55 }
+.sketch .grip { left: 50%; bottom: -16px; width: 88px; height: 32px; margin-left: -44px; cursor: ns-resize } .sketch .grip::after { left: 22px; right: 22px; top: 14px; height: 4px }
+.picture .grip { right: -16px; top: 50%; width: 32px; height: 88px; margin-top: -44px; cursor: ew-resize } .picture .grip::after { left: 14px; width: 4px; top: 22px; bottom: 22px; background: var(--ink) }
+.prose .is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--soft); float: left; height: 0; pointer-events: none }
+
+/* ---------- drawing tools ---------- */
+.tray { position: sticky; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 12; width: fit-content; max-width: 100%; margin: 20px auto 14px; padding: 0 14px; border-radius: max(var(--round), 20px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 16px }
+.tools { display: flex; align-items: flex-end; height: 64px; overflow: hidden }
+.tools button { width: 38px; height: 64px; display: grid; align-items: end; justify-items: center } .art { width: 31px; height: 60px; transform: translateY(17px); transition: transform .16s cubic-bezier(.2, 1.2, .4, 1); overflow: visible } .tools .on .art { transform: translateY(4px) }
+.art .b { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round } .art [fill] { stroke: var(--ink); stroke-width: 1; stroke-linejoin: round } .art .cut { stroke: var(--sheet); stroke-width: 1.4 } .art .loop { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 3.4 }
+.swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 3px } .swatches button, .mix { width: 32px; height: 38px; display: grid; place-items: center; cursor: pointer } .swatches button::before { content: ""; width: 24px; height: 24px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px #00000038, 0 0 0 1px #ffffff40 } .swatches button.on::before { outline: 2.5px solid var(--ink); outline-offset: 2px }
+.mix::before { content: ""; width: 24px; height: 24px; border-radius: 50%; background: conic-gradient(var(--rose), var(--ochre), var(--sage), var(--teal), var(--blue), var(--plum), var(--rose)) } .mix input { position: absolute; opacity: 0; width: 1px; height: 1px }
+.tight { gap: 0; flex-wrap: nowrap } .tight .btn.bare { width: 40px }
+.tray-opts { position: absolute; bottom: calc(100% + 10px); left: 0; padding: 12px 16px; border-radius: max(var(--round), 16px) } .opts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px } .dim { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: .9375rem } .dim input { width: 150px }
+.widths { display: flex; align-items: center } .widths button { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50% } .widths i { border-radius: 50%; background: var(--ink) } .widths .on { box-shadow: inset 0 0 0 2px var(--ink) }
+.tipset { position: fixed; visibility: hidden; z-index: 30; padding: 2px 12px 10px; border-radius: max(var(--round), 22px); display: grid; justify-items: center; gap: 6px } @media (prefers-reduced-motion: no-preference) { .tipset { animation: rise .2s } }
+.picked { position: absolute; box-sizing: content-box; padding: 4px; margin: -4px; cursor: move; border-radius: 6px; outline: 1.5px dashed var(--ink); outline-offset: 2px }
+.picked .grip { right: -24px; bottom: -24px; width: 44px; height: 44px; cursor: nwse-resize } .picked .grip::after { inset: 13px; border-radius: 50%; background: var(--sheet); box-shadow: 0 0 0 2.5px var(--ink); opacity: 1 }
+.picked-menu { position: absolute; bottom: calc(100% + 14px); left: 50%; translate: -50%; display: flex; border-radius: 14px; padding: 3px } .picked-menu button { min-height: 40px; padding: 0 14px; font-weight: 640; font-size: .9375rem; border-radius: 11px; white-space: nowrap } .picked-menu button:hover { background: color-mix(in srgb, var(--ink) 10%, transparent) }
+.ruler-tool { position: absolute; left: 0; top: 0; width: 960px; border-radius: 5px; cursor: grab; display: grid; place-items: center; background: repeating-linear-gradient(90deg, #00000085 0 1px, transparent 1px 10px) 0 0/100% 9px no-repeat, repeating-linear-gradient(90deg, #00000085 0 1px, transparent 1px 10px) 0 100%/100% 9px no-repeat, repeating-linear-gradient(90deg, #000000a8 0 1.5px, transparent 1.5px 50px) 0 0/100% 16px no-repeat, repeating-linear-gradient(90deg, #000000a8 0 1.5px, transparent 1.5px 50px) 0 100%/100% 16px no-repeat, linear-gradient(#ececeae0, #d5d5d2d6); box-shadow: 0 0 0 1px #0000004d, 0 8px 20px -8px #00000073; color: #000 } .ruler-tool b { font-variant-numeric: tabular-nums; background: #ffffffd0; border-radius: 12px; padding: 2px 10px }
+@media (max-width: 640px) { .note-page { padding: 0 12px } .docbar { position: static } .docbar > .docrow { flex-wrap: nowrap; overflow-x: auto } .docbar .docrow > * { flex: none } .tools { overflow-x: auto } }
+.docbar .t.slim { min-width: 20px; padding: 0 3px } .docbar .t.slim .ic { width: 12px; height: 12px }

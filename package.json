@@ -1,0 +1,42 @@
+{
+  "name": "study-desk",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5270 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5270 --strictPort",
+    "test": "vitest run",
+    "e2e": "node tests/e2e/run.mjs",
+    "deploy": "npm run build && node deploy.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans": "^6.0.1",
+    "@fontsource-variable/noto-sans-mono": "^6.0.1",
+    "@fontsource-variable/noto-serif": "^6.0.1",
+    "@preact/signals": "^2.12.0",
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/extension-highlight": "^3.35.3",
+    "@tiptap/extension-image": "^3.35.3",
+    "@tiptap/extension-list": "^3.35.3",
+    "@tiptap/extension-subscript": "^3.35.3",
+    "@tiptap/extension-superscript": "^3.35.3",
+    "@tiptap/extension-table": "^3.35.3",
+    "@tiptap/extension-text-align": "^3.35.3",
+    "@tiptap/extension-text-style": "^3.35.3",
+    "@tiptap/extension-unique-id": "^3.35.3",
+    "@tiptap/extensions": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "firebase": "^13.5.1",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
