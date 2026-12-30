@@ -70,7 +70,7 @@ function Work() {
   return (
     <section class="panel">
       <Head t="Today's work" side={<Button i="plus" class="line" onClick={() => setAdd(true)}>Log time</Button>} />
-      {!mine.length && !extra && <p class="soft">{week.value < 1 ? 'Nothing is planned before the start date.' : 'A rest day. Nothing is planned.'}</p>}
+      {!mine.length && !extra && <p class="soft">{week.value < 1 ? 'Nothing is planned before the start date. The notes of week 1 are open already, under Notes.' : 'A rest day. Nothing is planned.'}</p>}
       <ul class="rows plainrows">
         {extra && plan.value.lessons[extra.l] && <li class="work live"><LessonTick lid={extra.l} /><time>Now</time><p><b>{plan.value.lessons[extra.l].t}</b><small>Outside today's plan</small></p><div class="row-btns"><NoteLink lid={extra.l} /><Focus lid={extra.l} /></div></li>}
         {mine.map((x) => <Row key={x.day + x.from} x={x} />)}

@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks'
 import { addDays, fromKey, inWeek, lastWeek, layWeek, onLesson, planShare, span, weekStart } from '../schedule'
-import { noteOfLesson, passCheck, passGate, plan, saveLesson, settings, shownWeek, week, worked } from '../state'
+import { cal, noteOfLesson, passCheck, passGate, plan, saveLesson, settings, shownWeek, week, worked } from '../state'
 import { Button, fromDay, Icon, longDay, Out, safeUrl, Tick } from './bits'
 import { LessonForm, LessonTick, NoteLink, Source } from './work'
 
@@ -25,7 +25,7 @@ export default function PlanPage() {
     <main class="page">
       <header>
         <div><h1>{p.title}</h1><p>{longDay(fromKey(s.start))} to {longDay(fromKey(addDays(weekStart(s, last), 6)))}</p></div>
-        <Button strong i="calendar" onClick={() => import('./calendar').then((m) => m.pushWeeks([w]))}>Put week {w} on Calendar</Button>
+        <Button strong i="calendar" onClick={() => import('./calendar').then((m) => m.pushWeeks([w]))}>{cal.value.sent?.[w] ? 'Update' : 'Put'} week {w} on Calendar</Button>
       </header>
       <div class="months">{p.months.map((m, i) => { const ls = Object.values(p.lessons).filter((l) => l.w >= m.from && l.w <= m.to); return (
         <button type="button" class={w >= m.from && w <= m.to ? 'on' : ''} onClick={() => setW(m.from)}><i style={{ transform: `scaleX(${planShare(ls)})` }} /><b>Month {i + 1}</b><small>{m.t}</small></button>) })}</div>

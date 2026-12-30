@@ -90,6 +90,11 @@ const tests = {
     await page.getByRole('button', { name: 'Log time' }).click(); await page.getByLabel('From').fill('10:00'); await page.getByRole('spinbutton', { name: 'Minutes' }).fill('30'); await page.getByRole('button', { name: 'Add', exact: true }).click()
     assert.equal(await bar('Today'), '1 h 35 of 3 h 40')
   },
+  async 'today before the plan starts'({ page }) {
+    await page.clock.setFixedTime(new Date('2026-12-30T13:00:00'))
+    await page.goto(`${URL}#/today`)
+    assert.ok(await page.getByText('Your plan starts on').isVisible()); assert.ok(await page.getByText('Nothing is planned before the start date').isVisible()); assert.equal(await page.getByText('Free block').count(), 0)
+  },
   async 'break blacks out the screen, survives a reload, and work goes on after it'({ page, doc }) {
     await page.goto(`${URL}#/today`)
     await page.locator('.work', { hasText: 'Build C' }).first().getByRole('button', { name: 'Start' }).click()
